@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Cómo Jugar - Rulkanis{% endblock %}
+
+{% block content %}
+<div class="container mx-auto px-4 py-12">
+    <h1 class="text-4xl font-bold mb-8 text-center">Cómo Jugar Rulkanis</h1>
+    
+    <div class="max-w-4xl mx-auto">
+        <!-- Sección de Conceptos Básicos -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold mb-6">Conceptos Básicos</h2>
+            <div class="prose prose-lg max-w-none">
+                <p class="mb-4">
+                    Rulkanis es un juego de cartas estratégico donde cada decisión cuenta. Aquí te explicamos
+                    los conceptos fundamentales para empezar a jugar.
+                </p>
+                
+                <h3 class="text-2xl font-semibold mb-3">El Mazo</h3>
+                <p class="mb-6">
+                    Tu mazo es tu herramienta principal. Consta de 40 cartas que representan tus unidades,
+                    hechizos y estrategias. Construye tu mazo sabiamente, combinando cartas que trabajen
+                    bien juntas.
+                </p>
+
+                <h3 class="text-2xl font-semibold mb-3">Las Rondas</h3>
+                <p class="mb-6">
+                    Cada partida se desarrolla en rondas. Durante cada ronda, los jugadores se turnan
+                    para jugar cartas y realizar acciones. La estrategia está en saber cuándo jugar
+                    cada carta.
+                </p>
+            </div>
+        </div>
+
+        <!-- Sección de Mecánicas Principales -->
+        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold mb-6">Mecánicas Principales</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Recursos</h3>
+                    <p class="mb-4">
+                        Los recursos son la base para jugar cartas. Cada turno recibes nuevos recursos
+                        que puedes usar para invocar unidades o lanzar hechizos.
+                    </p>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-semibold mb-3">Combate</h3>
+                    <p class="mb-4">
+                        El combate es por turnos. Las unidades pueden atacar al oponente o defender
+                        contra sus ataques. La posición y el momento son cruciales.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Tips -->
+        <div class="bg-white rounded-lg shadow-lg p-8">
+            <h2 class="text-3xl font-bold mb-6">Consejos para Empezar</h2>
+            <div class="prose prose-lg max-w-none">
+                <ul class="list-disc pl-6">
+                    <li class="mb-3">Familiarízate con las cartas básicas antes de construir mazos complejos</li>
+                    <li class="mb-3">Aprende a administrar tus recursos eficientemente</li>
+                    <li class="mb-3">Observa las estrategias de otros jugadores</li>
+                    <li>No temas experimentar con diferentes combinaciones de cartas</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

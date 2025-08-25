@@ -1,0 +1,49 @@
+# Python
+*.py[cod]
+__pycache__/
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Django
+*.log
+*.pot
+*.pyc
+db.sqlite3
+media/
+static/admin/
+static/rest_framework/
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+.history/
+
+# Environment variables
+.env
+.venv
+venv/
+ENV/
+
+# Local development settings
+local_settings.py
+
+# Database backups
+*.dump
+
+# System Files
+.DS_Store
+Thumbs.db

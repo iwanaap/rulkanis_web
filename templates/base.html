@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Rulkanis{% endblock %}</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-gray-900/90 backdrop-blur-sm">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <a href="{% url 'core:home' %}" class="text-2xl font-bold">RULKANIS</a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="{% url 'core:home' %}" class="hover:text-blue-400 transition">Inicio</a>
+                    <a href="{% url 'core:how_to_play' %}" class="hover:text-blue-400 transition">Cómo Jugar</a>
+                    <a href="{% url 'core:about' %}" class="hover:text-blue-400 transition">Nosotros</a>
+                    <a href="{% url 'blog:post_list' %}" class="hover:text-blue-400 transition">Blog</a>
+                    <a href="{% url 'core:contact' %}" class="hover:text-blue-400 transition">Contacto</a>
+                </div>
+                <!-- Mobile menu button -->
+                <button class="md:hidden text-white">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div class="hidden md:hidden fixed inset-0 z-40 bg-gray-900/95 backdrop-blur-md">
+        <div class="flex flex-col items-center justify-center h-full space-y-8">
+            <a href="{% url 'core:home' %}" class="text-2xl hover:text-blue-400 transition">Inicio</a>
+            <a href="{% url 'core:how_to_play' %}" class="text-2xl hover:text-blue-400 transition">Cómo Jugar</a>
+            <a href="{% url 'core:about' %}" class="text-2xl hover:text-blue-400 transition">Nosotros</a>
+            <a href="{% url 'blog:post_list' %}" class="text-2xl hover:text-blue-400 transition">Blog</a>
+            <a href="{% url 'core:contact' %}" class="text-2xl hover:text-blue-400 transition">Contacto</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Rulkanis</h3>
+                    <p class="text-gray-400">Un juego épico de estrategia y aventura.</p>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Enlaces Rápidos</h3>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="{% url 'core:home' %}" class="hover:text-blue-400 transition">Inicio</a></li>
+                        <li><a href="{% url 'core:how_to_play' %}" class="hover:text-blue-400 transition">Cómo Jugar</a></li>
+                        <li><a href="{% url 'core:about' %}" class="hover:text-blue-400 transition">Nosotros</a></li>
+                        <li><a href="{% url 'blog:post_list' %}" class="hover:text-blue-400 transition">Blog</a></li>
+                        <li><a href="{% url 'core:contact' %}" class="hover:text-blue-400 transition">Contacto</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Síguenos</h3>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                            <i class="fab fa-twitter text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                            <i class="fab fa-discord text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-blue-400 transition">
+                            <i class="fab fa-youtube text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-700 text-center text-gray-400">
+                <p>&copy; {% now "Y" %} Rulkanis. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.querySelector('button.md\\:hidden');
+        const mobileMenu = document.querySelector('.fixed.inset-0.z-40');
+        
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+    </script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

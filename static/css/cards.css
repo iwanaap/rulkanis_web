@@ -1,0 +1,108 @@
+/* Contenedor para múltiples cartas */
+.cards-wrapper {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    width: 100%;
+    max-width: 100vw;
+    padding-top: 1rem;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+/* Contenedor individual de cada carta */
+.card-container {
+    width: 256px; /* Ancho base */
+    max-width: calc(100vw - 2rem); /* Nunca más ancho que la ventana menos margen */
+    height: auto;
+    aspect-ratio: 256/358;
+    perspective: 1000px;
+    position: relative;
+    transform-style: preserve-3d;
+    will-change: transform;
+    flex-shrink: 1; /* Permitir que las cartas se ajusten */
+}
+
+.card-flip {
+    position: absolute;
+    inset: 0; /* Simplifica top, right, bottom, left: 0 */
+    transition: transform 0.7s;
+    transform-style: preserve-3d;
+    cursor: pointer;
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 0.5rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow: hidden; /* Contener el contenido */
+}
+
+.card-front img,
+.card-back img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 0.5rem;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Hover effect */
+@media (hover: hover) {
+    .card-container:hover .card-flip {
+        transform: rotateY(180deg);
+    }
+}
+
+/* Touch device effect */
+.card-container.flipped .card-flip {
+    transform: rotateY(180deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .cards-wrapper {
+        flex-direction: row;
+        gap: 1rem;
+    }
+    
+    .card-container {
+        width: 200px;
+        max-width: calc(50% - 1rem); /* Dos cartas por fila */
+    }
+}
+
+/* Ajustes para móviles más pequeños */
+@media (max-width: 480px) {
+    .cards-wrapper {
+        flex-direction: column; /* Apilar verticalmente */
+        align-items: center;
+        gap: 2rem; /* Más espacio entre cartas apiladas */
+    }
+
+    .card-container {
+        width: 100%;
+        max-width: 280px;
+    }
+    .card-container {
+        width: 200px; /* Tamaño más pequeño en tablets */
+        max-width: 400px; /* Dos cartas por fila */
+    }
+}
+
+/* Ajustes para móviles más pequeños */
+@media (max-width: 480px) {
+    .card-container {
+        width: 100%; /* Una carta por fila */
+        max-width: 280px; /* Tamaño máximo en móvil */
+    }
+}

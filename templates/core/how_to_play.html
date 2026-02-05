@@ -4,68 +4,213 @@
 {% block title %}Cómo Jugar - Rulkanis{% endblock %}
 
 {% block content %}
-<div class="container mx-auto px-4 py-12">
-    <h1 class="text-4xl font-bold mb-8 text-center">Cómo Jugar Rulkanis</h1>
-    
-    <div class="max-w-4xl mx-auto">
-        <!-- Sección de Conceptos Básicos -->
-        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
-            <h2 class="text-3xl font-bold mb-6">Conceptos Básicos</h2>
-            <div class="prose prose-lg max-w-none">
+<div class="w-full overflow-x-hidden">
+    <div class="container mx-auto px-4 py-16">
+        <h1 class="text-4xl font-bold mb-8 text-center text-white mt-20">Cómo Jugar Rulkanis</h1>
+        
+        <div class="max-w-4xl mx-auto">
+        <!-- Introducción -->
+        <div class="bg-gray-800 text-white rounded-lg shadow-lg p-8 mb-8">
+            <div class="prose prose-lg max-w-none prose-invert">
+                <p class="mb-6">
+                    Rulkanis es un juego de cartas estratégico que representa un combate entre dos guerreros en un mundo de fantasía medieval.
+                    El objetivo es simple: derrotar a tu oponente reduciendo su vida a 0 puntos.
+                </p>
+            </div>
+        </div>
+
+        <!-- Preparación del Mazo -->
+        <div class="bg-gray-800 text-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold mb-6">Preparación del Mazo</h2>
+            <div class="prose prose-lg max-w-none prose-invert">
                 <p class="mb-4">
-                    Rulkanis es un juego de cartas estratégico donde cada decisión cuenta. Aquí te explicamos
-                    los conceptos fundamentales para empezar a jugar.
+                    Antes de comenzar la partida, cada jugador debe crear su mazo. Este se compone de tres tipos de cartas:
                 </p>
-                
-                <h3 class="text-2xl font-semibold mb-3">El Mazo</h3>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Cartas de Equipamiento</li>
+                    <li>Cartas de Acción</li>
+                    <li>Cartas de Engarce</li>
+                </ul>
+
+                <h3 class="text-2xl font-semibold mb-3">1. Cartas de Equipamiento</h3>
+                <p class="mb-4">Cada jugador elige 5 cartas de equipamiento:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Casco</li>
+                    <li>Pechera</li>
+                    <li>Guantes</li>
+                    <li>Botas</li>
+                    <li>Arma</li>
+                </ul>
                 <p class="mb-6">
-                    Tu mazo es tu herramienta principal. Consta de 40 cartas que representan tus unidades,
-                    hechizos y estrategias. Construye tu mazo sabiamente, combinando cartas que trabajen
-                    bien juntas.
+                    Cada carta de equipamiento determina una cantidad fija de Cartas de Acción que se añaden al mazo.
+                    Además, existen diferentes Sets y Clases de Equipamiento que otorgan Bonificaciones de Clase si logras equipar los requisitos de bonificación por clase.
+                </p>
+                <p class="mb-6">
+                    Por ejemplo, si usas 5 piezas de la clase Arquero, obtienes una bonificación especial.
+                    Solo se puede activar una bonificación de clase. Si mezclas piezas de varios sets de la misma clase, deberás elegir cuál bonificación usar.
                 </p>
 
-                <h3 class="text-2xl font-semibold mb-3">Las Rondas</h3>
+                <h3 class="text-2xl font-semibold mb-3">2. Cartas de Acción</h3>
+                <p class="mb-4">Las cartas de acción son los movimientos que tu guerrero realizará en combate. Pueden ser:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Ataques</li>
+                    <li>Defensas</li>
+                    <li>Estados Alterados</li>
+                </ul>
+                <p class="mb-4">Cada carta muestra:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Costo de Estamina</li>
+                    <li>Nombre y Nomenclatura (información rápida para identificar su tipo)</li>
+                    <li>Habilidad (efecto que aplica en el combate)</li>
+                </ul>
+            </div><!-- Cerrar el div de prose -->
+            <!-- Contenedor de cartas -->
+            <div class="w-full overflow-hidden my-8">
+                <div class="cards-wrapper">
+                    <!-- Carta de Acción -->
+                    <div class="card-container">
+                        <div class="card-flip">
+                            <div class="card-front">
+                                <img src="{% static 'images/how_to_play/al+ca.png' %}" alt="Ejemplo de Carta de Acción">
+                            </div>
+                            <div class="card-back">
+                                <img src="{% static 'images/how_to_play/reverso-accion.png' %}" alt="Reverso de la Carta">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carta de Equipamiento -->
+                    <div class="card-container">
+                        <div class="card-flip">
+                            <div class="card-front">
+                                <img src="{% static 'images/how_to_play/anverso-ukegajur-armaa.png' %}" alt="Ejemplo de Carta de Equipamiento">
+                            </div>
+                            <div class="card-back">
+                                <img src="{% static 'images/how_to_play/reverso-ukegajur-arma.png' %}" alt="Reverso de la Carta">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="prose prose-lg max-w-none prose-invert"><!-- Reabrir prose para el contenido siguiente -->
                 <p class="mb-6">
-                    Cada partida se desarrolla en rondas. Durante cada ronda, los jugadores se turnan
-                    para jugar cartas y realizar acciones. La estrategia está en saber cuándo jugar
-                    cada carta.
+                    Algunas cartas están sujetas al AZAR: para resolver su efecto, se lanza un dado de 10 caras.
+                    Cuando se usa una carta de acción, esta se envía a la Zona de Ecos de Batalla.
                 </p>
+                <p class="font-semibold mb-2">Reglas clave:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Puedes jugar varias cartas por turno mientras tengas estamina suficiente.</li>
+                    <li>No puedes jugar dos cartas con la misma acción principal en el mismo turno.
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Ejemplo: AL (Ataque Ligero) y AN + BD (Ataque Normal + Buffo Defensa) empiezan con "Ataque", por lo que no se pueden usar juntas.</li>
+                        </ul>
+                    </li>
+                </ul>
+                 <!-- Contenedor de cartas -->
+                <div class="w-full overflow-hidden my-8">
+                    <div class="cards-wrapper">
+                        <!-- Carta de Acción -->
+                        <div class="card-container">
+                            <div class="card-flip">
+                                <div class="card-front">
+                                    <img src="{% static 'images/how_to_play/AL.png' %}" alt="Ejemplo de Carta de Acción">
+                                </div>
+                                <div class="card-back">
+                                    <img src="{% static 'images/how_to_play/reverso-accion.png' %}" alt="Reverso de la Carta">
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Carta de Equipamiento -->
+                        <div class="card-container">
+                            <div class="card-flip">
+                                <div class="card-front">
+                                    <img src="{% static 'images/how_to_play/an+bd.png' %}" alt="Ejemplo de Carta de Equipamiento">
+                                </div>
+                                <div class="card-back">
+                                    <img src="{% static 'images/how_to_play/reverso-ukegajur-arma.png' %}" alt="Reverso de la Carta">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-semibold mb-3">3. Cartas de Engarce</h3>
+                <p class="mb-4">
+                    Las Cartas de Engarce son habilidades especiales que se vinculan a tu equipamiento y pueden usarse de dos formas distintas.
+                </p>
+                <p class="mb-4">Cada pieza de equipamiento tiene un límite de engarces:</p>
+                <ul class="list-disc pl-6 mb-6">
+                    <li>Casco → 1 engarce</li>
+                    <li>Pechera → 2 engarces</li>
+                    <li>Otras piezas → según sus reglas específicas</li>
+                </ul>
+
+                <h4 class="text-xl font-semibold mb-3">Dos formas de uso</h4>
+                <p class="mb-4">Cada carta de engarce tiene dos habilidades diferentes, con costos de estamina distintos:</p>
+                <ol class="list-decimal pl-6 mb-6">
+                    <li class="mb-4">
+                        <strong>Efecto Anclado</strong>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Colocas la carta engarzada a una pieza de tu equipo (posible solo en tu propio turno).</li>
+                            <li>Mientras permanezca allí, otorga una habilidad o efecto.</li>
+                        </ul>
+                    </li>
+                    <li>
+                        <strong>Efecto Roto</strong>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Puedes romper el engarce para liberar su habilidad alternativa (pasa a la zona de ecos).</li>
+                            <li>Esto se puede hacer de dos maneras:
+                                <ul class="list-disc pl-6 mt-2">
+                                    <li>Desde tu mano, jugándola directamente como carta rota.</li>
+                                    <li>Desde el equipamiento, rompiendo un engarce ya colocado.</li>
+                                </ul>
+                            </li>
+                            <li>Romper engarce puede hacerse en cualquier momento, incluso durante el turno del oponente.</li>
+                        </ul>
+                    </li>
+                </ol>
             </div>
         </div>
 
-        <!-- Sección de Mecánicas Principales -->
-        <div class="bg-white rounded-lg shadow-lg p-8 mb-8">
-            <h2 class="text-3xl font-bold mb-6">Mecánicas Principales</h2>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-2xl font-semibold mb-3">Recursos</h3>
-                    <p class="mb-4">
-                        Los recursos son la base para jugar cartas. Cada turno recibes nuevos recursos
-                        que puedes usar para invocar unidades o lanzar hechizos.
-                    </p>
-                </div>
-                <div>
-                    <h3 class="text-2xl font-semibold mb-3">Combate</h3>
-                    <p class="mb-4">
-                        El combate es por turnos. Las unidades pueden atacar al oponente o defender
-                        contra sus ataques. La posición y el momento son cruciales.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Sección de Tips -->
-        <div class="bg-white rounded-lg shadow-lg p-8">
-            <h2 class="text-3xl font-bold mb-6">Consejos para Empezar</h2>
-            <div class="prose prose-lg max-w-none">
+        <!-- Recursos del Juego -->
+        <div class="bg-gray-800 text-white rounded-lg shadow-lg p-8 mb-8">
+            <h2 class="text-3xl font-bold mb-6">Recursos del Juego</h2>
+            <div class="prose prose-lg max-w-none prose-invert">
                 <ul class="list-disc pl-6">
-                    <li class="mb-3">Familiarízate con las cartas básicas antes de construir mazos complejos</li>
-                    <li class="mb-3">Aprende a administrar tus recursos eficientemente</li>
-                    <li class="mb-3">Observa las estrategias de otros jugadores</li>
-                    <li>No temas experimentar con diferentes combinaciones de cartas</li>
+                    <li class="mb-6">
+                        <strong>Estamina:</strong>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Cada jugador empieza con 3 puntos de estamina.</li>
+                            <li>Se puede aumentar con ciertos engarces o efectos.</li>
+                            <li>Se reinicia al inicio de tu turno, pero puedes "guardar" estamina si rompes engarces en el turno rival.</li>
+                        </ul>
+                    </li>
+                    <li class="mb-6">
+                        <strong>Vida y Defensa:</strong>
+                        <ul class="list-disc pl-6 mt-2">
+                            <li>Vida inicial: 10 puntos</li>
+                            <li>Defensa inicial: 0 puntos</li>
+                            <li>La defensa absorbe el daño antes de que llegue a la vida, a menos que la carta indique lo contrario.</li>
+                        </ul>
+                    </li>
+                    <li class="mb-4"><strong>El Dado:</strong> Se usa un dado de 10 caras para efectos sujetos al azar.</li>
+                    <li class="mb-4"><strong>Zona de Ecos:</strong> Zona de cartas utilizadas.</li>
+                    <li><strong>Zona de Equipamiento:</strong> Zona de tu equipamiento: Casco, Pechera, Guantes, Zapatos, Arma.</li>
                 </ul>
             </div>
         </div>
+
+        <!-- Inicio y Fin de la Partida -->
+        <div class="bg-gray-800 text-white rounded-lg shadow-lg p-8">
+            <h2 class="text-3xl font-bold mb-6">Inicio y Fin de la Partida</h2>
+            <div class="prose prose-lg max-w-none prose-invert">
+                <ol class="list-decimal pl-6">
+                    <li class="mb-3">Cada jugador prepara su mazo con el equipamiento, cartas de acción y engarces.</li>
+                    <li class="mb-3">Se determina quién comienza con una tirada de dado.</li>
+                    <li class="mb-3">Los jugadores alternan turnos usando cartas y gestionando su estamina.</li>
+                    <li>La partida termina cuando un jugador llega a 0 puntos de vida.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
     </div>
 </div>
 {% endblock %}
